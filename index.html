@@ -289,7 +289,7 @@ dpr = Math.min(dpr, 8000 / Math.max(canvas.offsetWidth, canvas.offsetHeight, 1))
     return;
   }
 
-  const pad = { t: 74, r: 28, b: 42, l: 48 };
+  const pad = { t: 74, r: 28, b: 42, l: opts.isPct ? 66 : 48 };
   const chartW = w - pad.l - pad.r, chartH = h - pad.t - pad.b;
   const minY = opts.minY, maxY = opts.maxY;
   const xAt = i => points.length === 1 ? pad.l + chartW / 2 : pad.l + (i / (points.length - 1)) * chartW;
@@ -337,7 +337,7 @@ dpr = Math.min(dpr, 8000 / Math.max(canvas.offsetWidth, canvas.offsetHeight, 1))
       }
 
       const line1 = String(p.label || "");
-      const line2 = opts.isPct ? p.v.toFixed(1) + "%" : p.v.toFixed(2);
+      const line2 = opts.isPct ? p.v.toFixed(2) + "%" : p.v.toFixed(2);
       const bad = opts.badBelow != null && p.v < opts.badBelow;
 
       ctx.textAlign = "center"; ctx.textBaseline = "top";
@@ -371,7 +371,7 @@ dpr = Math.min(dpr, 8000 / Math.max(canvas.offsetWidth, canvas.offsetHeight, 1))
     ctx.fillStyle = "#a3a3a3"; ctx.font = "11px system-ui"; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
     for (let i = 0; i <= 4; i++) {
       const val = minY + (maxY - minY) * (1 - i / 4);
-      ctx.fillText(opts.isPct ? val.toFixed(0) + "%" : val.toFixed(2), pad.l - 8, pad.t + (i / 4) * chartH + 4);
+      ctx.fillText(opts.isPct ? val.toFixed(2) + "%" : val.toFixed(2), pad.l - 8, pad.t + (i / 4) * chartH + 4);
     }
 
     // X axis: time only, one label for every hour
@@ -395,7 +395,7 @@ dpr = Math.min(dpr, 8000 / Math.max(canvas.offsetWidth, canvas.offsetHeight, 1))
     if (found >= 0) {
       const hh = hits.find(x => x.i === found);
       paint(found);
-      const valTxt = opts.isPct ? hh.p.v.toFixed(1) + "%" : hh.p.v.toFixed(2);
+      const valTxt = opts.isPct ? hh.p.v.toFixed(2) + "%" : hh.p.v.toFixed(2);
       tip.innerHTML = `${esc(hh.p.label)}<br>${valTxt}`;
       tip.classList.add("on");
       let left = hh.px + 12, top = hh.py - 40;
@@ -433,7 +433,7 @@ function render() {
       if (couN) parts.push(couSum / couN);
       const csat = parts.length ? parts.reduce((x, y) => x + y, 0) / parts.length : null;
       csatPts.push({ label, v: m && csat != null ? +csat.toFixed(2) : null });
-      fcrPts.push({ label, v: m && cFN ? +(cOk / cFN * 100).toFixed(1) : null });
+      fcrPts.push({ label, v: m && cFN ? +(cOk / cFN * 100).toFixed(2) : null });
     }
     total = surveys;
   }
@@ -460,7 +460,7 @@ function render() {
       emptyMsg: "No data yet — open the book and paste surveys"
     });
     drawLineChart($id("fcrChart"), fcrPts, {
-      minY: fcrMin, maxY: 100, isPct: true, color: "#60a5fa", badBelow: 88,
+      minY: fcrMin, maxY: 100, isPct: true, color: "#60a5fa", badBelow: 91,
       emptyMsg: "No data yet — open the book and paste surveys"
     });
   });
