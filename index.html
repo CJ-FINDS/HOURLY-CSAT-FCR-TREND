@@ -23,6 +23,7 @@ h2.title{margin:6px 0 0;font-size:clamp(22px,4vw,34px);letter-spacing:.04em}
 .trend-wrap{display:flex;flex-direction:column;gap:28px;padding:14px 0 40px}
 .chart-card{background:var(--card);border:1px solid var(--edge);border-radius:20px;padding:18px 18px 22px}
 .chart-card h3{margin:0 0 4px;font-size:15px;letter-spacing:.15em;color:var(--muted)}
+.chart-card h3.bright{color:#fff}
 .chart-sub{font-size:12px;color:var(--muted);margin-bottom:12px}
 .chart-box{position:relative;width:100%;height:380px}
 .chart-box canvas{width:100%;height:100%;display:block;cursor:crosshair}
@@ -57,13 +58,13 @@ h2.title{margin:6px 0 0;font-size:clamp(22px,4vw,34px);letter-spacing:.04em}
 <div class="main">
   <div class="trend-wrap">
     <div class="chart-card">
-      <h3>HOURLY CSAT</h3>
+      <h3 class="bright">HOURLY CSAT</h3>
       <div class="chart-sub">Running average of Knowledge and Courtesy, each averaged separately, then combined · Target 4.9 · Zoomed 4.0 - 5.0</div>
       <div class="chart-box"><canvas id="csatChart"></canvas></div>
     </div>
     <div class="chart-card">
-      <h3>HOURLY FCR %</h3>
-      <div class="chart-sub">Running % resolved on first interaction · Zoomed 50% - 100%</div>
+      <h3>HOURLY AGENT RESOLUTION</h3>
+<div class="chart-sub">Running % of "Yes. resolved in one interaction" + "Yes. but it took more than one interaction." · Zoomed 50% - 100%</div>
       <div class="chart-box"><canvas id="fcrChart"></canvas></div>
     </div>
   </div>
@@ -257,7 +258,7 @@ function hourlyMetrics(rs) {
     const b = buckets[hr] || (buckets[hr] = { kSum: 0, kN: 0, cSum: 0, cN: 0, fcrOk: 0, fcrN: 0 });
     if (k) { b.kSum += k; b.kN++; }
     if (c) { b.cSum += c; b.cN++; }
-    if (fcrIdx >= 0) { b.fcrN++; if (fcrIdx === 0) b.fcrOk++; }
+    if (fcrIdx >= 0) { b.fcrN++; if (fcrIdx === 0 || fcrIdx === 1) b.fcrOk++; }
   }
   return buckets;
 }
